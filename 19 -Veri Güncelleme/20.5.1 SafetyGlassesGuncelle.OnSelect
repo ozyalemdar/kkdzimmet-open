@@ -1,0 +1,17 @@
+
+// SafetyGlassesGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { SafetyGlasses: "TESLİM EDİLDİ" }
+    );
+
+    Set(varSafetyGlassesDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ SafetyGlasses teslim edildi!", NotificationType.Success)
+)

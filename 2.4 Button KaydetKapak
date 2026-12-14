@@ -1,0 +1,26 @@
+- KaydetKapak:
+    Control: Classic/Button@2.2.0
+    Properties:
+      BorderColor: =RGBA(0, 114, 163, 1)
+      Color: =RGBA(255, 255, 255, 1)
+      DisabledBorderColor: =RGBA(166, 166, 166, 1)
+      Fill: =RGBA(0, 51, 78, 1)
+      Font: =Font.'Open Sans'
+      HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+      HoverColor: =RGBA(0, 114, 163, 1)
+      HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+      OnSelect: |-
+        =If(
+            !IsBlank(AdEkle.Text) && !IsBlank(YoneticiAdekle.Text),
+            Set(girilenMetin, AdEkle.Text);
+            Set(Yonetici, YoneticiAdekle.Text);
+            UpdateContext({varKaydetildi:true});
+            Notify("Bilgiler kaydedildi!", NotificationType.Success),
+            Notify("Lütfen tüm alanları doldurun!", NotificationType.Warning)
+        )
+      PressedBorderColor: =Self.Fill
+      PressedColor: =RGBA(0, 51, 78, 0.8)
+      PressedFill: =Self.Color
+      Text: ="Kaydet"
+      X: =1079
+      Y: =617

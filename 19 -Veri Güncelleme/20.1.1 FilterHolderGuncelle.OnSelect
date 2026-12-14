@@ -1,0 +1,18 @@
+
+// FilterHolderGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { FilterHolder: "TESLİM EDİLDİ" }
+    );
+
+    Set(varFilterHolderDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ FilterHolder teslim edildi!", NotificationType.Success)
+)
+``

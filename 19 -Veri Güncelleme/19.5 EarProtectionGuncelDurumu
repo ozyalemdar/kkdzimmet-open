@@ -1,0 +1,14 @@
+// EarProtectionGuncelDurumu.Text
+
+If(
+    !IsBlank(varEarProtectionDurumu),
+    varEarProtectionDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, EarProtection),
+            "BİLGİ YOK"
+        )
+    )
+)

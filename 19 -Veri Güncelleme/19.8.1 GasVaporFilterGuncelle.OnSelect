@@ -1,0 +1,17 @@
+
+// GasVaporFilterGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { GasVaporFilter: "TESLİM EDİLDİ" }
+    );
+
+    Set(varGasVaporFilterDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ GasVaporFilter teslim edildi!", NotificationType.Success)
+)

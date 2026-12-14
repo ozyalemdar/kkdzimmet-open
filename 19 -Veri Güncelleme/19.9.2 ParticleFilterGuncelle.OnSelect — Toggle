@@ -1,0 +1,29 @@
+
+// ParticleFilterGuncelle.OnSelect — Toggle
+With(
+    {
+        mevcut: If(
+            IsBlank(varParticleFilterDurumu),
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, ParticleFilter),
+            varParticleFilterDurumu
+        )
+    },
+    If(
+        IsBlank(cmbKisiSec.Selected.Value),
+        Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+        Patch(
+            TRzimmet,
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+            { ParticleFilter: If(mevcut = "TESLİM EDİLDİ", "EKSİK", "TESLİM EDİLDİ") }
+        );
+
+        Set(varParticleFilterDurumu, If(mevcut = "TESLİM EDİLDİ", "EKSİK", "TESLİM EDİLDİ"));
+        Refresh(TRzimmet);
+
+        Notify(
+            If(mevcut = "TESLİM EDİLDİ", "↩️ EKSİK olarak geri alındı!", "✅ Teslim edildi!"),
+            If(mevcut = "TESLİM EDİLDİ", NotificationType.Warning, NotificationType.Success)
+        )
+    )
+)

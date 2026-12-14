@@ -1,0 +1,14 @@
+
+// HeadLampGuncelDurumu.Text
+If(
+    !IsBlank(varHeadLampDurumu),
+    varHeadLampDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, HeadLamp),
+            "BİLGİ YOK"
+        )
+    )
+)

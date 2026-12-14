@@ -1,0 +1,13 @@
+// MechGlovesGuncelDurumu.Text
+If(
+    !IsBlank(varMechGlovesDurumu),
+    varMechGlovesDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, MechGloves),
+            "BİLGİ YOK"
+        )
+    )
+)

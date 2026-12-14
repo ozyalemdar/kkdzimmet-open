@@ -1,0 +1,18 @@
+
+// ElecInsulatingGlovesClass0GuncelDurumu.Text
+If(
+    !IsBlank(varElecInsulatingGlovesClass0Durumu),
+    varElecInsulatingGlovesClass0Durumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(
+                TRzimmet,
+                TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                ElecInsulatingGlovesClass0
+            ),
+            "BİLGİ YOK"
+        )
+    )
+)

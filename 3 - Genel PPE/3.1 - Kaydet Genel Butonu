@@ -1,0 +1,21 @@
+ClearCollect(
+    colSelectedItems,
+    Table(
+        {Value: "Safety shoes EN 20345", status: If(chk1.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Mechanical protective gloves EN388", status: If(chk2.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Chemical protective gloves EN 374-3", status: If(chk3.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Safety goggles EN 166 EN170", status: If(chk4.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Earing protection EN 352", status: If(chk5.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Earmuff", status: If(chk6.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Respiratory protection. Dust EN 149", status: If(chk7.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Respiratory protection", status: If(chk8.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Gaz ve Buhar Filtresi, ABEK1, 6059", status: If(chk9.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Partikül Filtresi P2 R, 5925", status: If(chk10.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "K501 FİLTRE içi TUTUCU KAPAK", status: If(chk11.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "Tam Yüz Maskesi(Sadece Special Task)", status: If(chk12.Value, "TESLİM EDİLDİ", "N/A")},
+        {Value: "PETZL TRANSPORT 45 Malzeme Çantası", status: If(chk13.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "PETZL ACTIK Kafa Feneri", status: If(chk14.Value, "TESLİM EDİLDİ", "EKSİK")},
+        {Value: "İş Güvenliği Gözlüğü EN 166:2001", status: If(chk15.Value, "TESLİM EDİLDİ", "EKSİK")}
+    )
+);
+UpdateContext({varKaydetildi:true})

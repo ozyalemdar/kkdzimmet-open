@@ -1,0 +1,17 @@
+
+// ElecInsulatingGlovesClass0Guncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { ElecInsulatingGlovesClass0: "TESLİM EDİLDİ" }
+    );
+
+    Set(varElecInsulatingGlovesClass0Durumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ ElecInsulatingGlovesClass0 teslim edildi!", NotificationType.Success)
+)

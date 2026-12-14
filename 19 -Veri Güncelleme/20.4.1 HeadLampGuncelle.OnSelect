@@ -1,0 +1,17 @@
+
+// HeadLampGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { HeadLamp: "TESLİM EDİLDİ" }
+    );
+
+    Set(varHeadLampDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ Kafa feneri (HeadLamp) teslim edildi!", NotificationType.Success)
+)

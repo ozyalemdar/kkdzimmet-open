@@ -1,0 +1,43 @@
+
+// SafetyShoesGuncelle.OnSelect
+
+If(
+    // 1) Kişi seçili mi?
+    IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen önce bir kişi seçin.", NotificationType.Warning),
+
+    // 2) Kişiye ait kayıt var mı?
+    IsBlank(LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value)),
+    Notify("❌ Bu kişiye ait zimmet kaydı bulunamadı.", NotificationType.Error),
+
+    // 3) Mevcut durum "EKSİK" mi?
+    With(
+        {
+            mevcutDurum: LookUp(
+                TRzimmet,
+                TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                SafetyShoes
+            )
+        },
+        If(
+            IsBlank(mevcutDurum),
+            Notify("ℹ️ Mevcut durumda bilgi yok.", NotificationType.Information),
+
+            Text(mevcutDurum) <> "EKSİK",
+            Notify("ℹ️ Güncelleme yapılmadı: Mevcut durum 'EKSİK' değil.", NotificationType.Information),
+
+            // 4) Güncelle (yalnızca EKSİK ise)
+            Patch(
+                TRzimmet,
+                LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+                { SafetyShoes: "TESLİM EDİLDİ" }
+            );
+
+            // (Opsiyonel) Ekranda anında gösterilsin istiyorsan:
+            Set(varSafetyShoesDurumu, "TESLİM EDİLDİ");
+
+            Refresh(TRzimmet);
+            Notify("✅ Safety Shoes durumu 'TESLİM EDİLDİ' olarak güncellendi.", NotificationType.Success)
+        )
+    )
+)

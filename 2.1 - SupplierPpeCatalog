@@ -1,0 +1,21 @@
+- SupplierPpeCatalog:
+    Control: Classic/Button@2.2.0
+    Properties:
+      BorderColor: =RGBA(0, 114, 163, 1)
+      Color: =RGBA(255, 255, 255, 1)
+      DisabledBorderColor: =RGBA(166, 166, 166, 1)
+      Fill: =RGBA(0, 51, 78, 1)
+      Font: =Font.'Open Sans'
+      Height: =56
+      HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+      HoverColor: =RGBA(255, 255, 255, 1)
+      HoverFill: =RGBA(0, 114, 163, 1)
+      OnSelect: =Launch("https://example.com/REPLACE-WITH-YOUR-LINK")
+      PressedBorderColor: =Self.Fill
+      PressedColor: =RGBA(0, 51, 78, 0.8)
+      PressedFill: =Self.Color
+      Size: =13
+      Text: ="Supplier PPE Katalog"
+      Width: =190
+      X: =871
+      Y: =567

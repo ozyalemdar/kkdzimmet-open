@@ -1,0 +1,14 @@
+
+// TransportBagGuncelDurumu.Text
+If(
+    !IsBlank(varTransportBagDurumu),
+    varTransportBagDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, TransportBag),
+            "BİLGİ YOK"
+        )
+    )
+)

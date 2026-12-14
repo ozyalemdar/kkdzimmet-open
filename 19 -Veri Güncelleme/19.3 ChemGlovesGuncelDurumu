@@ -1,0 +1,14 @@
+// ChemGlovesGuncelDurumu.Text
+
+If(
+    !IsBlank(varChemGlovesDurumu),
+    varChemGlovesDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, ChemGloves),
+            "BİLGİ YOK"
+        )
+    )
+)

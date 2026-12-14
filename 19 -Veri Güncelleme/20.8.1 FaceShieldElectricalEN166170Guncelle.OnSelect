@@ -1,0 +1,17 @@
+
+// FaceShieldElectricalEN166170Guncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { FaceShieldElectricalEN166170: "TESLİM EDİLDİ" }
+    );
+
+    Set(varFaceShieldElectricalEN166170Durumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ FaceShieldElectricalEN166170 teslim edildi!", NotificationType.Success)
+)

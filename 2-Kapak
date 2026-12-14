@@ -1,0 +1,263 @@
+Screens:
+  Kapak:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =UpdateContext({varKaydetildi:false})
+    Children:
+      - Image2:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =341
+            Image: =Gemini_Generated_Image_f8qojuf8qojuf8qo
+            Width: =1366
+      - lblFormTitle:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(39, 67, 125, 1)
+            Fill: =RGBA(241, 244, 249, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            Text: ="Kişisel Koruyucu Zimmet Tutanağı Dijital Kayıt Formu"
+            Width: =671
+            X: =317
+            Y: =10
+      - lblSelectDatePrompt:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =45
+            Size: =20
+            Text: ="Tarih seç"
+            Width: =160
+            X: =1079
+            Y: =341
+      - Baslikmanager:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            Text: ="Teslim Eden / Yönetici İsmi"
+            Width: =287
+            X: =1079
+            Y: =521
+      - Baslikad:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            Size: =18
+            Text: ="İsim Soyisim"
+            Width: =224
+            X: =1079
+            Y: =434
+      - dpTarih:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =42
+            IconBackground: =RGBA(56, 96, 178, 1)
+            IconFill: =RGBA(255, 255, 255, 1)
+            Width: =160
+            X: =1079
+            Y: =386
+      - AdEkle:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Clear: =true
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =34
+            HintText: ="Kenan Doğulu"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Width: =224
+            X: =1079
+            Y: =478
+      - YoneticiAdekle:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Default: =
+            Font: =Font.'Open Sans'
+            Height: =42
+            HintText: ="Kenan Doğulu"
+            HoverBorderColor: =RGBA(0, 18, 107, 1)
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Width: =224
+            X: =1079
+            Y: =552
+      - KaydetKapak:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 114, 163, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 51, 78, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(0, 114, 163, 1)
+            HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            OnSelect: |-
+              =If(
+                  !IsBlank(AdEkle.Text) && !IsBlank(YoneticiAdekle.Text),
+                  Set(girilenMetin, AdEkle.Text);
+                  Set(Yonetici, YoneticiAdekle.Text);
+                  UpdateContext({varKaydetildi:true});
+                  Notify("Bilgiler kaydedildi!", NotificationType.Success),
+                  Notify("Lütfen tüm alanları doldurun!", NotificationType.Warning)
+              )
+            PressedBorderColor: =Self.Fill
+            PressedColor: =RGBA(0, 51, 78, 0.8)
+            PressedFill: =Self.Color
+            Text: ="Kaydet"
+            X: =1079
+            Y: =617
+      - SonrakiGenelPPE:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -50%)
+            BorderThickness: =4
+            Color: |
+              =If(
+                  varKaydetildi,
+                  Color.White,   // Aktif: Beyaz yazı
+                  Color.DarkGray // Pasif: Koyu gri yazı
+              )
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            DisplayMode: =If(varKaydetildi, DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: |-
+              =If(
+                  varKaydetildi,
+                  RGBA(0, 120, 212, 1),   // Aktif: Mavi (Power Apps varsayılan)
+                  RGBA(200, 200, 200, 1)  // Pasif: Gri
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: |
+              =
+            OnSelect: =Navigate(GenelPPE, ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Sonraki Adım"
+            X: =1174
+            Y: =721
+      - Video1:
+          Control: Video@2.4.1
+          Properties:
+            AutoStart: =true
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =418
+            Media: ='Turkish-05.07._LSR_Safety_Controls.mp4'
+            Width: =856
+            Y: =343
+      - Link:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 114, 163, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: |+
+              =RGBA(0, 51, 78, 1)   // #00334E
+            Font: =Font.'Open Sans'
+            Height: =42
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: |-
+              =RGBA(0, 114, 163, 1) // #0072A3
+            OnSelect: =Launch("https://example.com/REPLACE-WITH-YOUR-LINK")
+            PressedBorderColor: =Self.Fill
+            PressedColor: =RGBA(0, 51, 78, 0.8)
+            PressedFill: =Self.Color
+            Text: ="MED PPE Page"
+            Width: =170
+            X: =875
+            Y: =386
+      - Label2:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(255, 0, 0, 1)
+            DisabledBorderColor: =RGBA(255, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Text: ="Faydalı Linkler"
+            X: =885
+            Y: =343
+      - Link_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 114, 163, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 51, 78, 1)
+            Font: =Font.'Open Sans'
+            Height: =53
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 114, 163, 1)
+            OnSelect: =Launch("https://example.com/REPLACE-WITH-YOUR-LINK")
+            PressedBorderColor: =Self.Fill
+            PressedColor: =RGBA(0, 51, 78, 0.8)
+            PressedFill: =Self.Color
+            Size: =13
+            Text: ="KKD Kullanım Talimatı"
+            Width: =186
+            X: =869
+            Y: =441
+      - Link_2:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 114, 163, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 51, 78, 1)
+            Font: =Font.'Open Sans'
+            Height: =49
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 114, 163, 1)
+            OnSelect: =Launch("https://example.com/REPLACE-WITH-YOUR-LINK")
+            PressedBorderColor: =Self.Fill
+            PressedColor: =RGBA(0, 51, 78, 0.8)
+            PressedFill: =Self.Color
+            Size: =13
+            Text: ="MED PPE Katalog"
+            Width: =190
+            X: =871
+            Y: =506
+      - Link_3:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =RGBA(0, 114, 163, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(0, 51, 78, 1)
+            Font: =Font.'Open Sans'
+            Height: =56
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 114, 163, 1)
+            OnSelect: =Launch("https://example.com/REPLACE-WITH-YOUR-LINK")
+            PressedBorderColor: =Self.Fill
+            PressedColor: =RGBA(0, 51, 78, 0.8)
+            PressedFill: =Self.Color
+            Size: =13
+            Text: ="Supplier PPE Katalog"
+            Width: =190
+            X: =871
+            Y: =567

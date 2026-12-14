@@ -1,0 +1,17 @@
+
+// ArcProtectionClothesGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { ArcProtectionClothes: "TESLİM EDİLDİ" }
+    );
+
+    Set(varArcProtectionClothesDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ ArcProtectionClothes teslim edildi!", NotificationType.Success)
+)

@@ -1,0 +1,29 @@
+
+// LotoBreakerMiniPinInGuncelle.OnSelect (yalnız EKSİK → TESLİM EDİLDİ)
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    With(
+        { mevcutDurum: LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, LotoBreakerMiniPinIn) },
+        If(
+            IsBlank(mevcutDurum),
+            Notify("ℹ️ Mevcut durumda bilgi yok.", NotificationType.Information),
+
+            Text(mevcutDurum) <> "EKSİK",
+            Notify("ℹ️ Güncelleme yapılmadı: Mevcut durum 'EKSİK' değil.", NotificationType.Information),
+
+            Patch(
+                TRzimmet,
+                LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+                { LotoBreakerMiniPinIn: "TESLİM EDİLDİ" }
+            );
+
+            Set(varLotoBreakerMiniPinInDurumu, "TESLİM EDİLDİ");
+            Refresh(TRzimmet);
+
+            Notify("✅ LotoBreakerMiniPinIn 'TESLİM EDİLDİ' olarak güncellendi.", NotificationType.Success)
+        )
+    )
+)
+

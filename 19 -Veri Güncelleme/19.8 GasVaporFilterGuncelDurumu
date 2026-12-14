@@ -1,0 +1,15 @@
+
+
+// GasVaporFilterGuncelDurumu.Text
+If(
+    !IsBlank(varGasVaporFilterDurumu),
+    varGasVaporFilterDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, GasVaporFilter),
+            "BİLGİ YOK"
+        )
+    )
+)

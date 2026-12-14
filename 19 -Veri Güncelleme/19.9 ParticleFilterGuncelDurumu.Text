@@ -1,0 +1,15 @@
+
+// ParticleFilterGuncelDurumu.Text
+If(
+    !IsBlank(varParticleFilterDurumu),
+    varParticleFilterDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, ParticleFilter),
+            "BİLGİ YOK"
+        )
+    )
+)
+``

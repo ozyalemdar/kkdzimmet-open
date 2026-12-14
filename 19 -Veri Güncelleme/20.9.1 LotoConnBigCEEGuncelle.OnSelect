@@ -1,0 +1,17 @@
+
+// LotoConnBigCEEGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { LotoConnBigCEE: "TESLİM EDİLDİ" }
+    );
+
+    Set(varLotoConnBigCEEDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ Lockout (Big size & CE Outlets) teslim edildi!", NotificationType.Success)
+)

@@ -1,0 +1,17 @@
+
+// TransportBagGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { TransportBag: "TESLİM EDİLDİ" }
+    );
+
+    Set(varTransportBagDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ Transport çantası (TransportBag) teslim edildi!", NotificationType.Success)
+)

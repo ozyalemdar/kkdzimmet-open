@@ -1,0 +1,14 @@
+
+// LotoBreakerMiniPinInGuncelDurumu.Text
+If(
+    !IsBlank(varLotoBreakerMiniPinInDurumu),
+    varLotoBreakerMiniPinInDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, LotoBreakerMiniPinIn),
+            "BİLGİ YOK"
+        )
+    )
+)

@@ -1,0 +1,108 @@
+// ========================================
+// APP.ONSTART - GÜNCELLENMIŞ VERSİYON
+// ========================================
+
+// === RENK PALETİ ===
+ClearCollect(
+    colBrandColors,
+    {Name:"Primary Blue",Color:RGBA(0,102,255,1)},
+    {Name:"Primary Dark",Color:RGBA(31,49,68,1)},
+    {Name:"Light Blue",Color:RGBA(77,184,255,1)},
+    {Name:"Turquoise",Color:RGBA(0,163,173,1)},
+    {Name:"Brown",Color:RGBA(139,62,47,1)},
+    {Name:"Green",Color:RGBA(58,95,11,1)},
+    {Name:"Light Gray",Color:RGBA(230,230,230,1)},
+    {Name:"Medium Gray",Color:RGBA(179,179,179,1)},
+    {Name:"Dark Gray",Color:RGBA(77,77,77,1)},
+    {Name:"Black",Color:RGBA(0,0,0,1)}
+);
+
+// === TEMA DEĞİŞKENLERİ ===
+Set(Primary, LookUp(colBrandColors, Name="Primary Blue", Color));
+Set(PrimaryDark, LookUp(colBrandColors, Name="Primary Dark", Color));
+Set(Ink, LookUp(colBrandColors, Name="Dark Gray", Color));
+Set(Muted, LookUp(colBrandColors, Name="Medium Gray", Color));
+Set(Line, LookUp(colBrandColors, Name="Light Gray", Color));
+Set(AccentGreen, LookUp(colBrandColors, Name="Green", Color));
+Set(AccentBrown, LookUp(colBrandColors, Name="Brown", Color));
+Set(AccentBlue, LookUp(colBrandColors, Name="Light Blue", Color));
+Set(AccentTeal, LookUp(colBrandColors, Name="Turquoise", Color));
+
+// === SPACING ===
+Set(SpacingS, 8);
+Set(SpacingM, 16);
+Set(SpacingL, 24);
+Set(SpacingXL, 32);
+
+// ========================================
+// === KKD DURUM DEĞİŞKENLERİ ===
+// ========================================
+
+// Genel KKD Ekipmanları
+Set(varSafetyShoesDurumu, Blank());
+Set(varMechGlovesDurumu, Blank());
+Set(varChemGlovesDurumu, Blank());
+Set(varSafetyGogglesDurumu, Blank());
+Set(varEarProtectionDurumu, Blank());
+Set(varEarmuffDurumu, Blank());
+Set(varRespDustDurumu, Blank());
+Set(varRespProtectionDurumu, Blank());
+Set(varGasVaporFilterDurumu, Blank());
+Set(varParticleFilterDurumu, Blank());
+Set(varFilterHolderDurumu, Blank());
+Set(varFullFaceMaskDurumu, Blank());
+Set(varTransportBagDurumu, Blank());
+Set(varHeadLampDurumu, Blank());
+Set(varSafetyGlassesDurumu, Blank());
+
+// Elektriksel KKD Ekipmanları
+Set(varArcProtectionClothesDurumu, Blank());
+Set(varElecInsulatingGlovesClass0Durumu, Blank());
+Set(varFaceShieldElectricalEN166170Durumu, Blank());
+
+// Tether Ekipmanları (Düşme Önleyici Alet Bağlama)
+Set(varTetherDRing360Durumu, Blank());
+Set(varTetherPhoneCaseDurumu, Blank());
+Set(varTetherWristBandAdjDurumu, Blank());
+Set(varTetherToolLanyardDurumu, Blank());
+Set(varTetherBottleHolderDurumu, Blank());
+Set(varTetherSpinDurumu, Blank());
+Set(varTetherNonConductiveDRingDurumu, Blank());
+Set(varTetherLoopDurumu, Blank());
+Set(varTetherYTwinCarabinerDurumu, Blank());
+
+// LOTO Ekipmanları (Kilitleme ve Etiketleme)
+Set(varLotoConnBigCEEDurumu, Blank());
+Set(varLotoBreakerMiniPinInDurumu, Blank());
+Set(varLotoBreakerMiniPinOutDurumu, Blank());
+Set(varLotoBreakerMiniPinWideOutDurumu, Blank());
+Set(varLotoCircuitBreakerLockDurumu, Blank());
+Set(varLotoControlLocksPlasticDurumu, Blank());
+Set(varLotoNonConductiveDurumu, Blank());
+Set(varLotoNylonHaspDurumu, Blank());
+Set(varLotoTagCheckDurumu, Blank());
+Set(varLotoTagPersonalPicDurumu, Blank());
+
+// ========================================
+// === VERİ CACHE ===
+// ========================================
+
+// SharePoint verilerini local koleksiyona al (performans için)
+ClearCollect(colZimmetler, TRzimmet);
+
+// Benzersiz kişi listesi
+ClearCollect(
+    colKisiler, 
+    Sort(
+        Distinct(TRzimmet, TeslimAlanKisi),
+        Value,
+        SortOrder.Ascending
+    )
+);
+
+// ========================================
+// === UYGULAMA HAZIR ===
+// ========================================
+
+Set(varAppLoaded, true);
+Set(varSelectedUser, Blank())

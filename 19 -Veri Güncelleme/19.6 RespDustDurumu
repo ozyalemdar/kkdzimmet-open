@@ -1,0 +1,14 @@
+
+// RespDustGuncelDurumu.Text
+If(
+    !IsBlank(varRespDustDurumu),
+    varRespDustDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, RespDust),
+            "BİLGİ YOK"
+        )
+    )
+)

@@ -1,0 +1,14 @@
+
+// ArcProtectionClothesGuncelDurumu.Text
+If(
+    !IsBlank(varArcProtectionClothesDurumu),
+    varArcProtectionClothesDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, ArcProtectionClothes),
+            "BİLGİ YOK"
+        )
+    )
+)

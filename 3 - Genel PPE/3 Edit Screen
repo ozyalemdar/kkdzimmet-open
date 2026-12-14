@@ -1,0 +1,354 @@
+Screens:
+  GenelPPE:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+    Children:
+      - Kaydet:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -50%)
+            BorderThickness: =4
+            Color: =RGBA(56, 96, 178, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(255, 255, 0, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            OnSelect: |+
+              =ClearCollect(
+                  colSelectedItems,
+                  Table(
+                      {Value: "Safety shoes EN 20345", status: If(chk1.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Mechanical protective gloves EN388", status: If(chk2.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Chemical protective gloves EN 374-3", status: If(chk3.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Safety goggles EN 166 EN170", status: If(chk4.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Earing protection EN 352", status: If(chk5.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Earmuff", status: If(chk6.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Respiratory protection. Dust EN 149", status: If(chk7.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Respiratory protection", status: If(chk8.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Gaz ve Buhar Filtresi, ABEK1, 6059", status: If(chk9.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Partikül Filtresi P2 R, 5925", status: If(chk10.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "K501 FİLTRE içi TUTUCU KAPAK", status: If(chk11.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "Tam Yüz Maskesi(Sadece Special Task)", status: If(chk12.Value, "TESLİM EDİLDİ", "N/A")},
+                      {Value: "PETZL TRANSPORT 45 Malzeme Çantası", status: If(chk13.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "PETZL ACTIK Kafa Feneri", status: If(chk14.Value, "TESLİM EDİLDİ", "EKSİK")},
+                      {Value: "İş Güvenliği Gözlüğü EN 166:2001", status: If(chk15.Value, "TESLİM EDİLDİ", "EKSİK")}
+                  )
+              );
+              UpdateContext({varKaydetildi:true})
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Kaydet"
+            X: =1003
+            Y: =721
+      - Next:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -50%)
+            BorderThickness: =4
+            Color: |+
+              =If(
+                  varKaydetildi,
+                  Color.White,   // Aktif: Beyaz yazı
+                  Color.DarkGray // Pasif: Koyu gri yazı
+              )
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            DisplayMode: =If(varKaydetildi, DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: |-
+              =If(
+                  varKaydetildi,
+                  RGBA(0, 120, 212, 1),   // Aktif: Mavi (Power Apps varsayılan)
+                  RGBA(200, 200, 200, 1)  // Pasif: Gri
+              )
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: |+
+              =
+            OnSelect: =Navigate(ElectricalPPE, ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Sonraki Adım"
+            X: =1174
+            Y: =721
+      - ppefhoto:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =441
+            Image: ='ppenumaralandırma'
+            Width: =1295
+            X: =71
+            Y: =40
+      - isaret:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(56, 96, 178, 1)
+            Fill: =RGBA(255, 255, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            Size: =20
+            Text: ="Lütfen yukarıdaki KKD'lerden teslim aldıklarınızı aşağıda işaretleyiniz."
+            Width: =1365
+            Y: =437
+      - chk1:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =48
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Safety shoes EN 20345"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Safety shoes EN 20345"), {status:"EKSİK"})
+            Size: =10
+            Text: ="1. Safety shoes EN 20345 (İş Ayakkabısı S3 ESD SRC)"
+            Width: =398
+            X: =10
+            Y: =485
+      - chk2:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.Arial
+            FontWeight: =FontWeight.Bold
+            Height: =45
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Mechanical protective gloves EN388"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Mechanical protective gloves EN388"), {status:"EKSİK"})
+            Size: =10
+            Text: ="2. Mechanical protective gloves EN388"
+            Width: =336
+            X: =10
+            Y: =533
+      - chk3:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Chemical protective gloves EN 374-3"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Chemical protective gloves EN 374-3"), {status:"EKSİK"})
+            Size: =10
+            Text: ="3. Chemical protective gloves EN 374-3"
+            Width: =336
+            X: =10
+            Y: =575
+      - chk4:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Safety goggles EN 166 EN170"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Safety goggles EN 166 EN170"), {status:"EKSİK"})
+            Size: =10
+            Text: ="4. Safety googles EN 166 EN170"
+            Width: =336
+            X: =10
+            Y: =614
+      - chk5:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =39
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Earing protection EN 352"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Earing protection EN 352"), {status:"EKSİK"})
+            Size: =10
+            Text: ="5. Earing protection EN 352"
+            Width: =282
+            X: =10
+            Y: =660
+      - chk6:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =42
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Earmuff"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Earmuff"), {status:"EKSİK"})
+            Size: =10
+            Text: ="6. Earmuff"
+            Width: =264
+            X: =10
+            Y: =703
+      - chk7:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =49
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Respiratory protection. Dust EN 149"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Respiratory protection. Dust EN 149"), {status:"EKSİK"})
+            Size: =10
+            Text: ="7. Respiratory protection. Dust EN 149"
+            Width: =332
+            X: =422
+            Y: =481
+      - chk8:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =31
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Respiratory protection"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Respiratory protection"), {status:"EKSİK"})
+            Size: =10
+            Text: ="8. Respiratory protection. "
+            Width: =308
+            X: =422
+            Y: =532
+      - chk9:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Gaz ve Buhar Filtresi, ABEK1, 6059"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Gaz ve Buhar Filtresi, ABEK1, 6059"), {status:"EKSİK"})
+            Size: =10
+            Text: ="9. Gaz ve Buhar Filtresi, ABEK1, 6059"
+            Width: =332
+            X: =422
+            Y: =574
+      - chk10:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Partikül Filtresi P2 R, 5925"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Partikül Filtresi P2 R, 5925"), {status:"EKSİK"})
+            Size: =10
+            Text: ="10. Partikül Filtresi P2 R, 5925"
+            Width: =308
+            X: =423
+            Y: =625
+      - chk11:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =44
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="K501 FİLTRE içi TUTUCU KAPAK"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="K501 FİLTRE içi TUTUCU KAPAK"), {status:"EKSİK"})
+            Size: =10
+            Text: ="11. K501 FİLTRE İÇİ TUTUCU KAPAK"
+            Width: =294
+            X: =423
+            Y: =675
+      - chk12:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =58
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Tam Yüz Maskesi 6800"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="Tam Yüz Maskesi 6800"), {status:"EKSİK"})
+            Size: =10
+            Text: ="12. Tam Yüz Maskesi (Special Task Ekibi)"
+            Width: =332
+            X: =863
+            Y: =494
+      - chk13:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="PETZL TRANSPORT 45 Malzeme Çantası"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="PETZL TRANSPORT 45 Malzeme Çantası"), {status:"EKSİK"})
+            Size: =10
+            Text: ="13. PETZL TRANSPORT 45 Malzeme Çantası"
+            Width: =441
+            X: =862
+            Y: =542
+      - chk14:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =35
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="PETZL ACTIK Kafa Feneri"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="PETZL ACTIK Kafa Feneri"), {status:"EKSİK"})
+            Size: =10
+            Text: ="14. PETZL ACTIK Kafa Feneri"
+            Width: =300
+            X: =863
+            Y: =590
+      - chk15:
+          Control: Classic/CheckBox@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            CheckboxBorderColor: =RGBA(0, 18, 107, 1)
+            CheckmarkFill: =RGBA(0, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =43
+            HoverColor: =RGBA(0, 18, 107, 1)
+            OnCheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="İş Güvenliği Gözlüğü EN 166:2001"), {status:"TESLİM EDİLDİ"})
+            OnUncheck: =Patch(colSelectedItems, LookUp(colSelectedItems, Value="İş Güvenliği Gözlüğü EN 166:2001"), {status:"EKSİK"})
+            Size: =10
+            Text: ="15. İş Güvenliği Gözlüğü EN 166:2001"
+            Width: =441
+            X: =862
+            Y: =630

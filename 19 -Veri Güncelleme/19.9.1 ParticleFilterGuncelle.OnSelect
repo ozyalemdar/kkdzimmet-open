@@ -1,0 +1,17 @@
+
+// ParticleFilterGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { ParticleFilter: "TESLİM EDİLDİ" }
+    );
+
+    Set(varParticleFilterDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ ParticleFilter teslim edildi!", NotificationType.Success)
+)

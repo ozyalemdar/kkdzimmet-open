@@ -1,0 +1,17 @@
+
+// LotoBreakerMiniPinOutGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { LotoBreakerMiniPinOut: "TESLİM EDİLDİ" }
+    );
+
+    Set(varLotoBreakerMiniPinOutDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ LOTO – Mini Pin (Out) teslim edildi!", NotificationType.Success)
+)

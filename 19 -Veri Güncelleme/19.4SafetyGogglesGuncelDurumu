@@ -1,0 +1,15 @@
+
+// SafetyGogglesGuncelDurumu.Text
+
+If(
+    !IsBlank(varSafetyGogglesDurumu),
+    varSafetyGogglesDurumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, SafetyGoggles),
+            "BİLGİ YOK"
+        )
+    )
+)

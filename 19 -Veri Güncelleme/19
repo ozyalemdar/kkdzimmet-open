@@ -1,0 +1,2838 @@
+Screens:
+  VeriGuncelleme:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      Height: =2970
+      ImagePosition: =ImagePosition.Fill
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: =UpdateContext({varKaydetildi:false})
+      Width: =2100
+    Children:
+      - PrintForm1_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            OnSelect: |+
+              =Set(printLandscape, true);
+              Set(printModu, true);
+              Print();
+              Set(printModu, false);
+              Set(printLandscape, false);
+
+              UpdateContext({KayitTamamlandi: true});
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Çıktı Al"
+            Visible: =!printModu
+            X: =1003
+            Y: =56
+      - btnForm2_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            BorderColor: =ColorFade(Self.Fill, -50%)
+            BorderThickness: =4
+            Color: =RGBA(56, 96, 178, 1)
+            DisabledBorderColor: =RGBA(166, 166, 166, 1)
+            DisplayMode: =If(KayitTamamlandi, DisplayMode.Edit, DisplayMode.Disabled)
+            Fill: =If(varKaydetildi, Color.White, Color.DarkGray)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            OnSelect: =Navigate(FormPrintPage2, ScreenTransition.Fade)
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Text: ="Sonraki Adım"
+            Visible: =!printModu
+            X: =1189
+            Y: =56
+      - lblFormTitle_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: '=RGBA(0, 102, 255, 1) '
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =189
+            Size: =45
+            Text: ="KİŞİSEL KORUYUCU DONANIM TESLİM VE TAAHHÜT FORMU"
+            Width: =1470
+            X: =303
+            Y: =147
+      - logopic_2:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =108
+            Image: =logo
+            Width: =218
+            X: =1819
+            Y: =191
+      - TurbinIcon_1:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =120
+            Image: =LogoImage
+            Width: =140
+            X: =126
+            Y: =210
+      - GenelBaslik_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =2
+            Color: =RGBA(35, 31, 32, 1)
+            Fill: =RGBA(119, 34, 25, 0.25)
+            Font: "=Font.'Segoe UI' "
+            FontWeight: =FontWeight.Semibold
+            Height: =65
+            Size: =30
+            Text: ="                          Genel Kişisel Koruyucu Ekipmanlar              Durumu       Miktarı     Doğrulama(   )             Notlar   "
+            Width: =Parent.Width
+            Y: =344
+      - DikeyRectangle_4:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1949
+            Width: =1
+            X: =990
+            Y: =344
+      - DikeyRectangle_5:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1949
+            Width: =1
+            X: =1268
+            Y: =344
+      - DikeyRectangle_6:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1949
+            Width: =1
+            X: =1460
+            Y: =344
+      - DikeyRectangle_7:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1949
+            Width: =1
+            X: =1760
+            Y: =344
+      - Icon1_4:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Icon: =Icon.Check
+            Width: =30
+            X: =1693
+            Y: =346
+      - UploadedImage1_18:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='safety boots'
+            Width: =38
+            X: =310
+            Y: =410
+      - YatayLine_19:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =454
+      - UploadedImage1_19:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='impact eldiven'
+            Width: =38
+            X: =310
+            Y: =454
+      - YatayLine_29:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =497
+      - UploadedImage1_20:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='kimyasal eldiven'
+            Width: =38
+            X: =310
+            Y: =500
+      - YatayLine_30:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =543
+      - UploadedImage1_21:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='google gozluk'
+            Width: =38
+            X: =310
+            Y: =545
+      - YatayLine_31:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =590
+      - UploadedImage1_22:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='Designer (7)'
+            Width: =38
+            X: =310
+            Y: =591
+      - YatayLine_32:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =634
+      - UploadedImage1_23:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: =earmuff
+            Width: =38
+            X: =310
+            Y: =637
+      - UploadedImage1_24:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='p2 maske'
+            Width: =38
+            X: =310
+            Y: =676
+      - YatayLine_33:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =680
+      - UploadedImage1_25:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='Designer (8)'
+            Width: =38
+            X: =310
+            Y: =722
+      - YatayLine_34:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =724
+      - YatayLine_35:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =767
+      - UploadedImage1_26:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: =filtre
+            Width: =38
+            X: =310
+            Y: =767
+      - YatayLine_36:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =813
+      - UploadedImage1_27:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='p2 filtre'
+            Width: =38
+            X: =310
+            Y: =813
+      - YatayLine_37:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =860
+      - UploadedImage1_28:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: =filrekapak
+            Width: =38
+            X: =310
+            Y: =861
+      - YatayLine_38:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =904
+      - UploadedImage1_29:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='Designer (12)'
+            Width: =38
+            X: =310
+            Y: =906
+      - UploadedImage1_30:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='Designer (13)'
+            Width: =38
+            X: =310
+            Y: =948
+      - YatayLine_39:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =950
+      - YatayLine_40:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =989
+      - UploadedImage1_31:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='Designer (15)'
+            Width: =38
+            X: =310
+            Y: =989
+      - YatayLine_41:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1035
+      - UploadedImage1_32:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: ='Bir önceki PPE ikon setiyle (goggle tipi gözlük, m (1)'
+            Width: =38
+            X: =310
+            Y: =1039
+      - YatayLine_42:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1081
+      - ElektrikBaslik_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =2
+            Color: =RGBA(35, 31, 32, 1)
+            Fill: =RGBA(119, 34, 25, 0.25)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =65
+            Size: =30
+            Text: ="                     Elektriksel Kişisel Koruyucu Ekipmanlar           Durumu        Miktarı     Doğrulama(   )             Notlar   "
+            Width: =Parent.Width
+            Y: =1084
+      - Icon1_5:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Icon: =Icon.Check
+            Width: =30
+            X: =1697
+            Y: =1086
+      - UploadedImage1_33:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: =Gemini_Generated_Image_1yx03j1yx03j1yx0
+            Width: =38
+            X: =310
+            Y: =1152
+      - YatayLine_43:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1201
+      - UploadedImage1_34:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: =Gemini_Generated_Image_f69qnef69qnef69q
+            Width: =38
+            X: =310
+            Y: =1210
+      - YatayLine_44:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1256
+      - UploadedImage1_35:
+          Control: Image@2.2.3
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Height: =45
+            Image: =Gemini_Generated_Image_76m1z776m1z776m1
+            Width: =38
+            X: =310
+            Y: =1265
+      - YatayLine_45:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1310
+      - Icon1_6:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Icon: =Icon.Check
+            Width: =30
+            X: =1692
+            Y: =1311
+      - LotoBaslik_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =2
+            Color: =RGBA(35, 31, 32, 1)
+            Fill: =RGBA(119, 34, 25, 0.25)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =65
+            Size: =30
+            Text: ="                     Kilitleme ve Etiketleme Ekipmanları              Durumu           Miktarı     Doğrulama(   )             Notlar   "
+            Width: =Parent.Width
+            Y: =1312
+      - YatayLine_46:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1444
+      - YatayLine_47:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1490
+      - YatayLine_48:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1530
+      - YatayLine_49:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1575
+      - YatayLine_50:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1621
+      - YatayLine_51:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1664
+      - YatayLine_52:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1709
+      - YatayLine_53:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1755
+      - YatayLine_54:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1798
+      - TetherBaslik1_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderThickness: =2
+            Color: =RGBA(35, 31, 32, 1)
+            Fill: =RGBA(119, 34, 25, 0.25)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Semibold
+            Height: =65
+            Size: =30
+            Text: ="                  Düşme Önleyici Alet Bağlama Ekipmanları         Durumu       Miktarı     Doğrulama(   )             Notlar   "
+            Width: =Parent.Width
+            Y: =1858
+      - Icon1_7:
+          Control: Classic/Icon@2.5.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Color: =RGBA(0, 18, 107, 1)
+            Icon: =Icon.Check
+            Width: =30
+            X: =1682
+            Y: =1859
+      - dusme1_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =1970
+      - dusme2_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2012
+      - dusme3_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2054
+      - dusme4_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2090
+      - dusme5_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2130
+      - dusme6_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2169
+      - dusme7_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2205
+      - dusme8_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2245
+      - dusme9_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: =RGBA(56, 96, 178, 1)
+            Height: =1
+            Width: =Parent.Width
+            Y: =2292
+      - HtmlText1_2:
+          Control: HtmlViewer@2.1.0
+          Properties:
+            Font: =Font.'Open Sans'
+            Height: =474
+            HtmlText: |
+              ="<div style='font-family:&quot;Segoe UI&quot;, Arial, Helvetica, sans-serif; font-size:25px; line-height:1.5; color:rgb(17,24,39);'>
+                <p style='font-size:30px; font-weight:600; margin:0 0 8px 0;'>
+                  6331 sayılı İş Kanununun 19. maddesi uyarınca çalışan taraf olarak yüklenen sorumluluk ve görevlerim gereği;
+                </p>
+                <p style='margin:0 0 8px 0;'>
+                  Aşağıda işaretlenmiş olan Kişisel Koruyucu Donanımları teslim aldım. Bu malzemeleri, İş Sağlığı ve Güvenliği mevzuatı uyarınca çalışırken kullanmam gerektiğini ve nasıl kullanacağımı ilişkin eğitimi aldım.
+                </p>
+                <p style='margin:0;'>
+                  Tarafıma verilen eğitim sonucunda; bu malzemeleri işyerinde çalıştığım süre boyunca kullanacağımı, bakım ve temizliğini uygun şekilde yapacağımı, kullanım süresi sona erene kadar muhafaza edeceğimi, kullanım tarihi geçtiğinde ya da bozulduğunda talep etme yetkim olduğunu bildiğimi ve yenisiyle değiştireceğimi, kötü kullanımdan kaynaklanacak hasar ve ziyanı karşılamayı kabul ve taahhüt ederim.
+                </p>
+              </div>"
+            Size: =25
+            Width: =1701
+            X: =247
+            Y: =2308
+      - lblReceiverNameSignature_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =150
+            Size: =25
+            Text: ="Teslim Alan İsim Soyisim/ İmza"
+            Width: =574
+            X: =247
+            Y: =2553
+      - lblDelivererNameSignature_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =150
+            Size: =25
+            Text: ="Teslim Eden İsim Soyisim / İmza"
+            Width: =687
+            X: =1232
+            Y: =2553
+      - lblDate_2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Height: =51
+            Size: =25
+            Text: ="Tarih"
+            Width: =228
+            X: =899
+            Y: =2609
+      - TeslimAlanKisiGetir:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =86
+            Size: =25
+            Text: =cmbKisiSec.Selected.Value
+            Width: =522
+            X: =273
+            Y: =2660
+      - TeslimTarihiGetir:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =73
+            Size: =25
+            Text: |+
+              =
+              Text(
+                  LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, FormTarihi),
+                  "dd.mm.yyyy"
+              )
+            Width: =186
+            X: =921
+            Y: =2660
+      - TeslimEdenManagerGetir:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 18, 107, 1)
+            Font: =Font.'Open Sans'
+            Height: =50
+            Size: =25
+            Text: |+
+              =
+
+              Coalesce(
+                  LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, YoneticiKisi),
+                  ""
+              )
+            Width: =516
+            X: =1319
+            Y: =2675
+      - cmbKisiSec:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            BorderColor: =RGBA(0, 18, 107, 1)
+            BorderStyle: =BorderStyle.None
+            ChevronBackground: =RGBA(56, 96, 178, 1)
+            ChevronFill: =RGBA(255, 255, 255, 1)
+            ChevronHoverBackground: =ColorFade(RGBA(56, 96, 178, 1), -20%)
+            ChevronHoverFill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Open Sans'
+            Height: =72
+            HoverFill: =RGBA(186, 202, 226, 1)
+            Items: |-
+              =Sort(
+                  Distinct(TRzimmet, TeslimAlanKisi),
+                  Value,
+                  SortOrder.Ascending
+              )
+            Items.Value: =Value
+            OnChange: =Set(varSafetyShoesDurumu, Blank())
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(0, 18, 107, 1)
+            SelectionColor: =RGBA(255, 255, 255, 1)
+            SelectionFill: =RGBA(56, 96, 178, 1)
+            Size: =32
+            Visible: =!printModu
+            Width: =425
+            X: =422
+            Y: =24
+      - CalisanKisi:
+          Control: Text@0.0.51
+          Properties:
+            Align: ='TextCanvas.Align'.Center
+            BorderStyle: =BorderStyle.None
+            Height: =72
+            Size: =32
+            Text: ="Çalışanı seçin"
+            VerticalAlign: =VerticalAlign.Middle
+            Visible: =!printModu
+            Width: =359
+            X: =22
+            Y: =24
+      - KKDzimmetSafetyShoes:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =382.5
+            Y: =410
+          Children:
+            - EkipmanAdı:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    ="Safety shoes EN 20345"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - SafetyShoesGuncelDurumu:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  OnSelect: "=// SafetyShoesGuncelle.OnSelect\r\n\r\nIf(\r\n    IsBlank(cmbKisiSec.Selected.Value),\r\n    Notify(\"⚠️ Lütfen bir kişi seçin!\", NotificationType.Warning),\r\n    \r\n    // SharePoint'e kaydet\r\n    Patch(\r\n        TRzimmet,\r\n        LookUp(\r\n            TRzimmet,\r\n            TeslimAlanKisi = cmbKisiSec.Selected.Value\r\n        ),\r\n        {\r\n            SafetyShoes: \"TESLİM EDİLDİ\"\r\n        }\r\n    );\r\n    \r\n    // Local değişkeni güncelle\r\n    Set(varSafetyShoesDurumu, \"TESLİM EDİLDİ\");\r\n    \r\n    // SharePoint'i yenile\r\n    Refresh(TRzimmet);\r\n    \r\n    // Bildirim\r\n    Notify(\"✅ Güvenlik Ayakkabısı teslim edildi!\", NotificationType.Success)\r\n)"
+                  Size: =25
+                  Text: "=If(\r\n    !IsBlank(varSafetyShoesDurumu),\r\n    // Eğer değişken doluysa (butona basılmışsa) → Değişkeni göster\r\n    varSafetyShoesDurumu,\r\n    \r\n    // Değilse → SharePoint'ten çek\r\n    If(\r\n        IsBlank(\r\n            LookUp(\r\n                TRzimmet,\r\n                TeslimAlanKisi = cmbKisiSec.Selected.Value,\r\n                SafetyShoes\r\n            )\r\n        ),\r\n        \"BİLGİ YOK\",  // Kayıt yoksa\r\n        LookUp(\r\n            TRzimmet,\r\n            TeslimAlanKisi = cmbKisiSec.Selected.Value,\r\n            SafetyShoes\r\n        )\r\n    )\r\n)"
+                  Width: =272
+                  X: =40
+                  Y: =40
+            - Label1:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  LayoutMaxHeight: =0
+                  LayoutMaxWidth: =0
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+      - KKDzimmetMechGloves:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: '=KKDzimmetSafetyShoes.X  '
+            Y: '=KKDzimmetSafetyShoes.Y + 40 '
+          Children:
+            - EkipmanAdı_1:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =23
+                  Text: |
+                    ="Mechanical protective gloves EN388"
+                  Width: '=595 '
+                  X: =40
+                  Y: =40
+            - MechGlovesGuncelDurumu:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  OnSelect: |+
+                    =
+                    // MechGlovesGuncelle.OnSelect
+
+                    If(
+                        // 1) Kişi seçili mi?
+                        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+                        Notify("⚠️ Lütfen önce bir kişi seçin.", NotificationType.Warning),
+
+                        // 2) Kişiye ait kayıt var mı?
+                        IsBlank(LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value)),
+                        Notify("❌ Bu kişiye ait zimmet kaydı bulunamadı.", NotificationType.Error),
+
+                        // 3) Mevcut durum "EKSİK" mi?
+                        With(
+                            {
+                                mevcutDurum: LookUp(
+                                    TRzimmet,
+                                    TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                                    MechGloves
+                                )
+                            },
+                            If(
+                                IsBlank(mevcutDurum),
+                                Notify("ℹ️ Mevcut durumda bilgi yok.", NotificationType.Information),
+
+                                Text(mevcutDurum) <> "EKSİK",
+                                Notify("ℹ️ Güncelleme yapılmadı: Mevcut durum 'EKSİK' değil.", NotificationType.Information),
+
+                                // 4) Güncelle (yalnızca EKSİK ise)
+                                Patch(
+                                    TRzimmet,
+                                    LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+                                    { MechGloves: "TESLİM EDİLDİ" }
+                                );
+
+                                // (Opsiyonel) Ekranda anında gösterilsin istiyorsan:
+                                Set(varMechGlovesDurumu, "TESLİM EDİLDİ");
+
+                                Refresh(TRzimmet);
+                                Notify("✅ Mech Gloves durumu 'TESLİM EDİLDİ' olarak güncellendi.", NotificationType.Success)
+                            )
+                        )
+                    )
+                  Size: =25
+                  Text: |
+                    =
+                    // MechGlovesGuncelDurumu.Text
+                    If(
+                        !IsBlank(varMechGlovesDurumu),
+                        varMechGlovesDurumu,
+                        If(
+                            IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+                            "Kişi seçiniz",
+                            Coalesce(
+                                LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value, MechGloves),
+                                "BİLGİ YOK"
+                            )
+                        )
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetChemGloves:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: '=KKDzimmetMechGloves.X  '
+            Y: '=497 '
+          Children:
+            - EkipmanAdı_3:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: |
+                    ="Chemical protective gloves EN 374-3"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_3:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        ChemGloves
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetSafetyGoogles:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_30.Y
+          Children:
+            - EkipmanAdı_4:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: ="Safety goggles EN 166 EN170"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_4:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        SafetyGoggles
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetEarProtection:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_31.Y
+          Children:
+            - EkipmanAdı_5:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: ="Earing protection EN 352"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_5:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        EarProtection
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetEarMuff:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_32.Y
+          Children:
+            - EkipmanAdı_6:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: ="Earmuff"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_6:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        Earmuff
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetRespDust:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_33.Y
+          Children:
+            - EkipmanAdı_7:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: ="Respiratory protection. Dust EN 149"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_7:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        RespDust
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetRespProtection:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_34.Y
+          Children:
+            - EkipmanAdı_8:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: '="Respiratory protection"   '
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_8:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        RespProtection
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetGasVaporFilter:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_35.Y
+          Children:
+            - EkipmanAdı_9:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: '="Gaz ve Buhar Filtresi, ABEK1, 6059" '
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_9:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        GasVaporFilter
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetParticleFilter:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: '=YatayLine_36.Y '
+          Children:
+            - EkipmanAdı_10:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: ="Partikül Filtresi P2 R, 5925"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_10:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        ParticleFilter
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetFilterHolder:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_37.Y
+          Children:
+            - EkipmanAdı_11:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =25
+                  Text: ="K501 FİLTRE içi TUTUCU KAPAK"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_11:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        FilterHolder
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetFullFaceMask:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: '=YatayLine_38.Y  '
+          Children:
+            - EkipmanAdı_12:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =22
+                  Text: '="Tam Yüz Maskesi(Sadece Special Task)"  '
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_12:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        FullFaceMask
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetPetzlCanta:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: '=YatayLine_39.Y  '
+          Children:
+            - EkipmanAdı_13:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =22
+                  Text: ="PETZL TRANSPORT 45 Malzeme Çantası"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_13:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TransportBag
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetHeadLamp:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_40.Y
+          Children:
+            - EkipmanAdı_14:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =22
+                  Text: ="PETZL ACTIK Kafa Feneri"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_14:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        HeadLamp
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetSafetyGlasses:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_41.Y
+          Children:
+            - EkipmanAdı_15:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =22
+                  Text: ="İş Güvenliği Gözlüğü EN 166:2001"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_15:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        SafetyGlasses
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetArcProtect:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =KKDzimmetSafetyGlasses.Y +120
+          Children:
+            - EkipmanAdı_16:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =22
+                  Text: ="1. Arc protection clothes EN ISO 11612"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_16:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        ArcProtectionClothes
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetElecGloves:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_43.Y
+          Children:
+            - EkipmanAdı_17:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =22
+                  Text: ="2. Electric insulating gloves Class 0 1000V"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_17:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        ElecInsulatingGlovesClass0
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetFaceShield:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_44.Y
+          Children:
+            - EkipmanAdı_18:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="3. Face shield with electrical protection EN 166 EN 170"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_18:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        FaceShieldElectricalEN166170
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherDRing:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: '=TetherBaslik1.Y +75  '
+          Children:
+            - EkipmanAdı_19:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(1) 360° D-Ring Locking Loop Tool Tether"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_19:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherDRing360
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherPhoneCase:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme1_1.Y
+          Children:
+            - EkipmanAdı_20:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(2) Phone Case"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_20:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherPhoneCase
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherWristBand:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme2_1.Y
+          Children:
+            - EkipmanAdı_21:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(3) Adjustable Wrist Band"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_21:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherWristBandAdj
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherToolLanyard:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme3_1.Y
+          Children:
+            - EkipmanAdı_22:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(4) Coil Tool Lanyard"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_22:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherToolLanyard
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherBottleHolder:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme4_1.Y
+          Children:
+            - EkipmanAdı_23:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(5) Bottle Holder"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_23:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherBottleHolder
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherSpin:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme5_1.Y
+          Children:
+            - EkipmanAdı_24:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(6) Spin Tether "
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_24:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherSpin
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherNonConduct:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme6_1.Y
+          Children:
+            - EkipmanAdı_25:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(7) Non-Conductive D-Ring Tool Tether"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_25:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherNonConductiveDRing
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherLoop:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme7_1.Y
+          Children:
+            - EkipmanAdı_26:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(8) Tether Loop"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_26:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherLoop
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetTetherYtwin:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =dusme8_1.Y
+          Children:
+            - EkipmanAdı_27:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(9) Twin Carabiner"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_27:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        TetherYTwinCarabiner
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoCon:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =LotoBaslik.Y+ 75
+          Children:
+            - EkipmanAdı_28:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(1) Lockout for connectors – Big size & CE Outlets"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_28:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoConnBigCEE
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoBreakerMiniPinIn:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_46.Y
+          Children:
+            - EkipmanAdı_29:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(2) Breaker Lockout – Mini, Pin in, pushbutton"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_29:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoBreakerMiniPinIn
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoBreakerMiniPinOut:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_47.Y
+          Children:
+            - EkipmanAdı_30:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(3) Breaker Lockout – Mini, Pin out, pushbutton"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_30:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoBreakerMiniPinOut
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoBreakerMiniPinWideOut:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_48.Y
+          Children:
+            - EkipmanAdı_31:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(4) Breaker Lockout – Mini, Pin wide out"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_31:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoBreakerMiniPinWideOut
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoCircuitBreaker:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_49.Y
+          Children:
+            - EkipmanAdı_32:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(5) Circuit Breaker Lockout"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_32:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoCircuitBreakerLock
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoControlocks:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_50.Y
+          Children:
+            - EkipmanAdı_33:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(6) Control Locks – Plastic, non-conductive"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_33:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoControlLocksPlastic
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoNonConductive:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_51.Y
+          Children:
+            - EkipmanAdı_34:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(7) Lockout Hasp – Non-conductive"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_34:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoNonConductive
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoNylonLotoHasp:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_52.Y
+          Children:
+            - EkipmanAdı_35:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(8) Nylon LOTO Hasp"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_35:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoNylonHasp
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoLockTask:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_53.Y
+          Children:
+            - EkipmanAdı_36:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(9) Lockout Tag – Check"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_36:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoTagCheck
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - KKDzimmetLotoLockPersonalPic:
+          Control: GroupContainer@1.3.0
+          Variant: AutoLayout
+          Properties:
+            Height: =43
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =4
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =875
+            X: =KKDzimmetChemGloves.X
+            Y: =YatayLine_54.Y
+          Children:
+            - EkipmanAdı_37:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: '=42  '
+                  Size: =17
+                  Text: ="(10) Lockout Tag – Personal Picture"
+                  Width: =595
+                  X: =40
+                  Y: =40
+            - GuncelDurumu_37:
+                Control: Label@2.5.1
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =RGBA(0, 18, 107, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =32
+                  Size: =25
+                  Text: |
+                    =
+                    LookUp(
+                        TRzimmet,
+                        TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                        LotoTagPersonalPic
+                    )
+                  Width: =272
+                  X: =40
+                  Y: =40
+      - ALtRectangleK:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(255, 0, 0, 1)
+            DisplayMode: =DisplayMode.Disabled
+            Fill: '=RGBA(255, 0, 0, 1)  '
+            Height: =3
+            Visible: '=!printModu  '
+            Width: =Parent.Width
+            Y: =2764
+      - SafetyShoesGuncelle:
+          Control: Button@0.0.45
+          Properties:
+            Icon: ="CheckmarkCircle"
+            OnSelect: |+
+              =
+              // SafetyShoesGuncelle.OnSelect
+
+              If(
+                  // 1) Kişi seçili mi?
+                  IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+                  Notify("⚠️ Lütfen önce bir kişi seçin.", NotificationType.Warning),
+
+                  // 2) Kişiye ait kayıt var mı?
+                  IsBlank(LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value)),
+                  Notify("❌ Bu kişiye ait zimmet kaydı bulunamadı.", NotificationType.Error),
+
+                  // 3) Mevcut durum "EKSİK" mi?
+                  With(
+                      {
+                          mevcutDurum: LookUp(
+                              TRzimmet,
+                              TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                              SafetyShoes
+                          )
+                      },
+                      If(
+                          IsBlank(mevcutDurum),
+                          Notify("ℹ️ Mevcut durumda bilgi yok.", NotificationType.Information),
+
+                          Text(mevcutDurum) <> "EKSİK",
+                          Notify("ℹ️ Güncelleme yapılmadı: Mevcut durum 'EKSİK' değil.", NotificationType.Information),
+
+                          // 4) Güncelle (yalnızca EKSİK ise)
+                          Patch(
+                              TRzimmet,
+                              LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+                              { SafetyShoes: "TESLİM EDİLDİ" }
+                          );
+
+                          // (Opsiyonel) Ekranda anında gösterilsin istiyorsan:
+                          Set(varSafetyShoesDurumu, "TESLİM EDİLDİ");
+
+                          Refresh(TRzimmet);
+                          Notify("✅ Safety Shoes durumu 'TESLİM EDİLDİ' olarak güncellendi.", NotificationType.Success)
+                      )
+                  )
+              )
+            Text: ="Güncelle"
+            Visible: =!printModu
+            X: =1310
+            Y: =416
+      - MechGlovesGuncelle:
+          Control: Button@0.0.45
+          Properties:
+            Icon: ="CheckmarkCircle"
+            OnSelect: |+
+              =
+              // MechGlovesGuncelle.OnSelect
+
+              If(
+                  // 1) Kişi seçili mi?
+                  IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+                  Notify("⚠️ Lütfen önce bir kişi seçin.", NotificationType.Warning),
+
+                  // 2) Kişiye ait kayıt var mı?
+                  IsBlank(LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value)),
+                  Notify("❌ Bu kişiye ait zimmet kaydı bulunamadı.", NotificationType.Error),
+
+                  // 3) Mevcut durum "EKSİK" mi?
+                  With(
+                      {
+                          mevcutDurum: LookUp(
+                              TRzimmet,
+                              TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                              MechGloves
+                          )
+                      },
+                      If(
+                          IsBlank(mevcutDurum),
+                          Notify("ℹ️ Mevcut durumda bilgi yok.", NotificationType.Information),
+
+                          Text(mevcutDurum) <> "EKSİK",
+                          Notify("ℹ️ Güncelleme yapılmadı: Mevcut durum 'EKSİK' değil.", NotificationType.Information),
+
+                          // 4) Güncelle (yalnızca EKSİK ise)
+                          Patch(
+                              TRzimmet,
+                              LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+                              { MechGloves: "TESLİM EDİLDİ" }
+                          );
+
+                          // (Opsiyonel) Ekranda anında gösterilsin istiyorsan:
+                          Set(varMechGlovesDurumu, "TESLİM EDİLDİ");
+
+                          Refresh(TRzimmet);
+                          Notify("✅ Mech Gloves durumu 'TESLİM EDİLDİ' olarak güncellendi.", NotificationType.Success)
+                      )
+                  )
+              )
+            Text: ="Güncelle"
+            Visible: =!printModu
+            X: =1310
+            Y: =459

@@ -1,0 +1,17 @@
+
+// FullFaceMaskGuncelle.OnSelect
+If(
+    IsBlank(cmbKisiSec.Selected.Value),
+    Notify("⚠️ Lütfen bir kişi seçin!", NotificationType.Warning),
+
+    Patch(
+        TRzimmet,
+        LookUp(TRzimmet, TeslimAlanKisi = cmbKisiSec.Selected.Value),
+        { FullFaceMask: "TESLİM EDİLDİ" }
+    );
+
+    Set(varFullFaceMaskDurumu, "TESLİM EDİLDİ");
+    Refresh(TRzimmet);
+
+    Notify("✅ FullFaceMask teslim edildi!", NotificationType.Success)
+)

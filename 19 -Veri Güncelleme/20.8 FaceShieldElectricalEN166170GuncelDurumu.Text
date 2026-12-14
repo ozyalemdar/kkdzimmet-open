@@ -1,0 +1,18 @@
+
+// FaceShieldElectricalEN166170GuncelDurumu.Text
+If(
+    !IsBlank(varFaceShieldElectricalEN166170Durumu),
+    varFaceShieldElectricalEN166170Durumu,
+    If(
+        IsBlank(cmbKisiSec.Selected) || IsBlank(cmbKisiSec.Selected.Value),
+        "Kişi seçiniz",
+        Coalesce(
+            LookUp(
+                TRzimmet,
+                TeslimAlanKisi = cmbKisiSec.Selected.Value,
+                FaceShieldElectricalEN166170
+            ),
+            "BİLGİ YOK"
+        )
+    )
+)
